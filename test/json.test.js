@@ -22,6 +22,14 @@ describe('json', () => {
     }
   ));
 
+  it('json().transform(info) serializes using the default options', () => {
+    const info = { level: 'info', message: 'my message' };
+    const result = json().transform(info);
+
+    assume(result).equals(info);
+    assume(result[MESSAGE]).equals(JSON.stringify(info));
+  });
+
   it('json({ space: 2 }) sets info[MESSAGE]', assumeFormatted(
     json({ space: 2 }),
     { level: 'info', message: '2 spaces 4 lyfe' },
